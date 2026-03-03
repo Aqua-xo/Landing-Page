@@ -1,0 +1,177 @@
+/* ========================= */
+/* SECCIÓN HERO */
+/* Imagen de fondo y tamaño completo de pantalla */
+/* ========================= */
+.hero {
+    background-image: url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092");
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+}
+/* ==========================================
+   FONDO DE LA SECCIÓN RESERVA
+========================================== */
+
+.fondo-reserva {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-image: url("img/restaurant.jpg");
+    background-size: cover;
+    background-position: center;
+
+    filter: brightness(0.6); /* oscurece para que resalte la card */
+}
+
+/* ==========================================
+   TARJETA FLOTANTE
+========================================== */
+
+.reserva-card {
+    background: white;
+    max-width: 500px;
+    border-radius: 25px;
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.3);
+
+    animation: flotar 4s ease-in-out infinite;
+}
+
+/* ==========================================
+   ANIMACIÓN SUAVE DE FLOTACIÓN
+========================================== */
+
+@keyframes flotar {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+/* ==========================================
+   PERSONALIZACIÓN AVANZADA MENÚ
+========================================== */
+
+/* Card base */
+.menu-card {
+    border: none; /* elimina borde por defecto */
+    border-radius: 20px; /* bordes redondeados elegantes */
+    overflow: hidden; /* evita que el overlay se salga */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Efecto flotación al pasar mouse */
+.menu-card:hover {
+    transform: translateY(-12px); /* se eleva */
+    box-shadow: 0px 25px 45px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================
+   CONTENEDOR DE IMAGEN
+========================================== */
+
+.img-container {
+    position: relative; /* necesario para posicionar overlay encima */
+    overflow: hidden;
+}
+
+/* Imagen del plato */
+.img-container img {
+    transition: transform 0.4s ease;
+}
+
+/* Zoom suave */
+.menu-card:hover img {
+    transform: scale(1.08);
+}
+
+/* ==========================================
+   OVERLAY OSCURO ELEGANTE
+========================================== */
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.4); /* capa oscura transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0; /* inicialmente invisible */
+    transition: opacity 0.4s ease;
+}
+
+/* Aparece al pasar mouse */
+.menu-card:hover .overlay {
+    opacity: 1;
+}
+
+/* Botón dentro del overlay */
+.overlay button {
+    border-radius: 20px;
+    padding: 6px 15px;
+}
+/* ==========================================
+   UNIFICAR ALTURA DE IMÁGENES DEL MENÚ
+   Esto evita que una foto se vea más chica
+========================================== */
+
+.img-container {
+    height: 250px; /* Todas las imágenes tendrán esta altura */
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    /* cover hace que la imagen llene el espacio
+       sin deformarse (recorta si es necesario) */
+}/* ==========================================
+   ESTILO TÍTULO MENÚ
+========================================== */
+
+.menu-title {
+    font-weight: 700;
+    font-size: 2.5rem;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+
+    animation: aparecer 1.2s ease-in-out;
+}
+
+/* Línea decorativa elegante debajo */
+.menu-title::after {
+    content: "";
+    width: 60%;
+    height: 4px;
+    background: linear-gradient(to right, #008000, #ffffff, #ff0000);
+    /* verde - blanco - rojo (Italia) */
+
+    position: absolute;
+    left: 20%;
+    bottom: 0;
+    border-radius: 5px;
+}
+
+/* Animación suave */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

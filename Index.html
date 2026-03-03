@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración básica del documento -->
+    <meta charset="UTF-8">
+
+    <!-- Permite que el diseño responsive funcione correctamente en móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ========================================= -->
+<!-- TÍTULO MENÚ CON ESTILO DESTACADO -->
+<!-- ========================================= -->
+
+<h2 class="menu-title text-center mb-5">
+  Ristorante Bella Italia
+</h2>
+
+    <!-- ========================= -->
+    <!-- CONEXIÓN A BOOTSTRAP (Framework CSS externo) -->
+    <!-- Permite usar clases como navbar, container, row, col, card, btn, etc. -->
+    <!-- ========================= -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- ========================= -->
+    <!-- CONEXIÓN A MI CSS PERSONAL -->
+    <!-- Aquí agrego estilos propios para personalizar la página -->
+    <!-- ========================= -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ========================= -->
+<!-- NAVBAR RESPONSIVE -->
+<!-- ========================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+
+    <!-- Nombre del restaurante -->
+    <a class="navbar-brand" href="#">Descubre los sabores de Italia</a>
+
+    <!-- Botón hamburguesa visible en pantallas pequeñas -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menú colapsable -->
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <!-- Enlaces que bajan a secciones específicas -->
+        <li class="nav-item">
+          <a class="nav-link" href="#menu-section">Menú</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#reserva">Reservas</a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ========================= -->
+<!-- SECCIÓN HERO -->
+<!-- ========================= -->
+<section class="hero d-flex align-items-center text-white text-center">
+  <div class="container">
+
+<div>
+    <!-- Botón que ejecuta función JS --> <button class="btn btn-danger" onclick="mostrarMensaje()"> 
+    Reservar Ahora
+     </button> 
+    </div> 
+</section>
+</div>
+<!-- ========================= -->
+<!-- SECCIÓN MENÚ (Cards en columnas) -->
+<!-- ========================= -->
+<section id="menu-section" class="container py-5">
+ <div class="container">
+  <h2 class="text-center mb-5">Nuestro Menú</h2>
+  <!-- Fila del sistema de grillas -->
+  <div class="row">
+    <!-- ========================================= -->
+<!-- CARD MENÚ - PIZZA MARGARITA -->
+<!-- Clase menu-card permite aplicar efectos -->
+<!-- ========================================= -->
+
+<div class="col-md-4 mb-4">
+
+  <div class="card menu-card h-100">
+
+    <!-- Contenedor imagen (necesario para overlay) -->
+    <div class="img-container">
+
+      <img src="img/Pizza Margherita.png"
+           class="card-img-top"
+           alt="Pizza Margarita">
+
+      <!-- Overlay que aparece al pasar el mouse -->
+      <div class="overlay">
+        <button class="btn btn-light btn-sm">
+          Ver Detalles
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Información del plato -->
+    <div class="card-body text-center">
+
+      <h5 class="card-title">Pizza Margarita</h5>
+
+      <p class="card-text">
+        Tomate fresco, mozzarella italiana y albahaca.
+      </p>
+
+      <p class="fw-bold">$9.990</p>
+
+    </div>
+
+  </div>
+
+</div>
+<!-- ========================================= -->
+<!-- CARD MENÚ - PASTA CARBONARA -->
+<!-- ========================================= -->
+
+<div class="col-md-4 mb-4">
+
+  <div class="card menu-card h-100">
+
+    <div class="img-container">
+
+      <img src="img/pasta.png"
+           class="card-img-top"
+           alt="Pasta Carbonara">
+
+      <div class="overlay">
+        <button class="btn btn-light btn-sm">
+          Ver Detalles
+        </button>
+      </div>
+
+    </div>
+
+    <div class="card-body text-center">
+
+      <h5 class="card-title">Pasta Carbonara</h5>
+
+      <p class="card-text">
+        Salsa cremosa con panceta y queso parmesano.
+      </p>
+
+      <p class="fw-bold">$11.990</p>
+
+    </div>
+
+  </div>
+
+</div>
+<!-- ========================================= -->
+<!-- CARD MENÚ - LASAGNA TRADIZIONALE -->
+<!-- ========================================= -->
+
+<div class="col-md-4 mb-4">
+
+  <div class="card menu-card h-100">
+
+    <div class="img-container">
+
+      <img src="img/Lasagna Tradizionale.png"
+           class="card-img-top"
+           alt="Lasagna Tradizionale">
+
+      <div class="overlay">
+        <button class="btn btn-light btn-sm">
+          Ver Detalles
+        </button>
+      </div>
+
+    </div>
+
+    <div class="card-body text-center">
+
+      <h5 class="card-title">Lasagna Tradizionale</h5>
+
+      <p class="card-text">
+        Capas de pasta, ragú italiano y bechamel.
+      </p>
+
+      <p class="fw-bold">$12.990</p>
+
+    </div>
+
+  </div>
+
+</div>
+
+   
+<!-- ========================================= -->
+<!-- RESERVA ESTILO BURBUJA FLOTANTE -->
+<!-- ========================================= -->
+
+<section id="reserva" class="position-relative py-5">
+
+  <!-- Imagen de fondo -->
+  <div class="fondo-reserva"></div>
+
+  <div class="container position-relative">
+
+    <!-- Tarjeta flotante -->
+    <div class="reserva-card mx-auto p-5">
+
+      <h2 class="text-center mb-4">Reserva tu Mesa 🍷</h2>
+
+      <input type="text" id="nombre" class="form-control mb-3" placeholder="Nombre">
+
+      <input type="date" id="fecha" class="form-control mb-3">
+
+      <input type="time" id="hora" class="form-control mb-3">
+
+      <select id="personas" class="form-select mb-4">
+        <option value="">Personas</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+      </select>
+
+      <button type="button"
+              class="btn btn-danger w-100"
+              onclick="reservarMesa()">
+        Confirmar Reserva
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- ========================= -->
+<!-- FOOTER -->
+<!-- ========================= -->
+<footer class="bg-dark text-white text-center py-4">
+  <p>© 2026 Ristorante Bella Italia</p>
+
+  <div>
+    <a href="#" class="text-white me-3">Instagram</a>
+    <a href="#" class="text-white me-3">Facebook</a>
+    <a href="#" class="text-white">WhatsApp</a>
+  </div>
+</footer>
+<!-- Bootstrap JS (incluye Popper y todo lo necesario) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Tu archivo JS -->
+<script src="script.js"></script>
+</body>
+</html>
